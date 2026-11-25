@@ -37,8 +37,8 @@ docker exec -it kshetra-backend flask create-admin --admin-id ADMIN --name "Dist
 
 ## 3. Reverse Proxy & TLS
 
-- **Caddy (Automatic HTTPS)**: Use [`deploy/Caddyfile`](file:///C:/Users/Rocky/.gemini/antigravity/scratch/terrawise-ai/deploy/Caddyfile) to serve `frontend/dist` with Zstandard/Gzip compression and proxy `/api/*`, `/healthz`, and `/readyz` to `backend:5000`.
-- **Nginx**: Use [`deploy/nginx.conf`](file:///C:/Users/Rocky/.gemini/antigravity/scratch/terrawise-ai/deploy/nginx.conf).
+- **Caddy (Automatic HTTPS)**: Use [`deploy/Caddyfile`](deploy/Caddyfile) to serve `frontend/dist` with Zstandard/Gzip compression and proxy `/api/*`, `/healthz`, and `/readyz` to `backend:5000`.
+- **Nginx**: Use [`deploy/nginx.conf`](deploy/nginx.conf).
 
 ---
 

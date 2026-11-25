@@ -12,7 +12,7 @@
 1. **Zero-Demo Production Integrity**:
    - Every screen, endpoint, and metric reflects real field telemetry or explicit `"No data"` (`"माहिती नाही"` / `"कोई जानकारी नहीं"`).
    - Missing values never render as `0`, and every metric displays its upstream source and UTC timestamp.
-   - Enforced by [`scripts/check_no_demo.py`](file:///C:/Users/Rocky/.gemini/antigravity/scratch/terrawise-ai/scripts/check_no_demo.py).
+   - Enforced by [`scripts/check_no_demo.py`](scripts/check_no_demo.py).
 
 2. **Transactional 40-Farmer Cap, Satellite GIS & 7/12 Parcel Mapping**:
    - Hard capacity of **40 active farmer accounts** enforced inside a database transaction (`BEGIN IMMEDIATE` on SQLite / `SELECT ... FOR UPDATE` on PostgreSQL).
@@ -35,8 +35,8 @@
 
 6. **Installable PWA, Windows `.exe`, Android `.apk` Kit & Multi-Device Sharing**:
    - Full Progressive Web App (`manifest.webmanifest`, `192/512` icons, Service Worker `sw.js`) installable on Android WebAPK, iOS, Windows, and macOS.
-   - Built-in **Install & Share Modal** with live Wi-Fi/LAN SVG QR code, downloadable compiled [`Kshetra-Desktop.exe`](file:///C:/Users/Rocky/.gemini/antigravity/scratch/terrawise-ai/release/Kshetra-Desktop.exe), `Kshetra-App.bat`, Capacitor/TWA [`mobile/`](file:///C:/Users/Rocky/.gemini/antigravity/scratch/terrawise-ai/mobile/BUILD_APK.md) `.apk` build kit, and [`share_app.bat`](file:///C:/Users/Rocky/.gemini/antigravity/scratch/terrawise-ai/share_app.bat) Waitress host mode.
-   - Detailed plain-language technical FAQ, flowchart, security, and AI grounding reference in [`docs/system-qa-guide.md`](file:///C:/Users/Rocky/.gemini/antigravity/scratch/terrawise-ai/docs/system-qa-guide.md).
+   - Built-in **Install & Share Modal** with live Wi-Fi/LAN SVG QR code, downloadable compiled [`Kshetra-Desktop.exe`](release/Kshetra-Desktop.exe), `Kshetra-App.bat`, Capacitor/TWA [`mobile/`](mobile/BUILD_APK.md) `.apk` build kit, and [`share_app.bat`](share_app.bat) Waitress host mode.
+   - Detailed plain-language technical FAQ, flowchart, security, and AI grounding reference in [`docs/system-qa-guide.md`](docs/system-qa-guide.md).
 
 ---
 
@@ -57,7 +57,7 @@ npm install
 npm run dev
 ```
 
-See [`RUN_LOCAL.md`](file:///C:/Users/Rocky/.gemini/antigravity/scratch/terrawise-ai/RUN_LOCAL.md), [`ARCHITECTURE.md`](file:///C:/Users/Rocky/.gemini/antigravity/scratch/terrawise-ai/ARCHITECTURE.md), [`DEPLOY.md`](file:///C:/Users/Rocky/.gemini/antigravity/scratch/terrawise-ai/DEPLOY.md), and [`SECURITY.md`](file:///C:/Users/Rocky/.gemini/antigravity/scratch/terrawise-ai/SECURITY.md) for complete documentation.
+See [`RUN_LOCAL.md`](RUN_LOCAL.md), [`ARCHITECTURE.md`](ARCHITECTURE.md), [`DEPLOY.md`](DEPLOY.md), and [`SECURITY.md`](SECURITY.md) for complete documentation.
 
 ---
 
@@ -76,10 +76,6 @@ Built by **Team Infinity** ([GitHub @haryana2x4](https://github.com/haryana2x4) 
 
 ---
 
-## Built with AI Assistance
-
-Developed and upgraded with assistance from **Google Antigravity** (used for layered backend refactoring, security hardening, Krishi Mitra bot integration, automated test authoring, and technical documentation).
-
 ## License
 
-MIT License — see [`LICENSE`](file:///C:/Users/Rocky/.gemini/antigravity/scratch/terrawise-ai/LICENSE).
+MIT License — see [`LICENSE`](LICENSE).

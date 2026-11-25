@@ -1,4 +1,4 @@
-"""Unified local launcher for Kshetra (works from VS Code, Antigravity IDE, and terminal).
+"""Unified local launcher for Kshetra (works from VS Code and terminal).
 
 Bootstraps environment variables and dependencies if needed, starts the Flask API
 backend and Vite React frontend together, streams unified logs, and opens the browser.

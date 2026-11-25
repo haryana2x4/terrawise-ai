@@ -294,7 +294,6 @@ namespace KshetraDesktop
             List<string> roots = new List<string>
             {
                 baseDir,
-                Path.Combine(profile, ".gemini", "antigravity", "scratch"),
                 Path.Combine(profile, "Downloads"),
                 Path.Combine(profile, "Desktop"),
                 Path.Combine(profile, "Documents"),
