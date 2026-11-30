@@ -1,81 +1,70 @@
-# Kshetra (क्षेत्र) — Agricultural Decision Support Platform
+# Kshetra (क्षेत्र)
 
-> 🏆 **NASA Space Apps Challenge 2026 — Team Infinity • Provisional Rank #8 (`73 / 100`)**
-> Ranked **#8** out of **73 scored teams** (**83 total teams**) on the *Provisional Marking List* — earning **`20 / 20` (Full Marks) in Validity** and **`19 / 20` in Creativity** (`Impact: 13/20`, `Creativity: 19/20`, `Validity: 20/20`, `Relevance: 9/20`, `Presentation: 12/20`).
+Agricultural decision support platform built by **Team Infinity** for smallholder farmers and agricultural extension officers in **Ahilya Nagar** and **Nashik**, Maharashtra.
 
-**Kshetra** (formerly TERRAWISE AI) is a zero-demo, production-grade agricultural decision support platform built by **Team Infinity** for smallholder farmers and agricultural extension officers in **Ahilya Nagar** and **Nashik**, Maharashtra.
+> **NASA Space Apps Challenge 2026 (Team Infinity):** Provisional Rank **#8** out of **73 scored teams** (83 total) — `73 / 100` (`20 / 20` Validity, `19 / 20` Creativity).
 
----
+## Key Features
 
-## Core Capabilities
+- **Satellite GIS & 7/12 Parcel Mapping:** Interactive Leaflet map (`Esri World Imagery`, `OSM`, `OpenTopoMap`) with draggable vertices, 29-taluka quick jump, GeoJSON export, up to 4 parcels per farmer, RFC 7946 winding validation, dual-CRS area cross-checking (`WGS84` vs `UTM Zone 43N / EPSG:32643`, `< 0.5%` divergence), `<= 2%` cross-parcel overlap guard, and transactional 40-farmer cap.
+- **Agronomy Telemetry & Water Budgets:** Fetches weather from Open-Meteo, soil properties from ISRIC SoilGrids v2.0, and market prices from Agmarknet (`data.gov.in`) behind an SSRF allowlist, retry/circuit-breaker layer, and database snapshot cache. Computes FAO-56 parcel water budgets, 48-hour spray safety windows, dew point, VPD, GDD, RSHI, and 5-factor crop suitability scores with Recharts visualizations and IPM/KVK guidance.
+- **Krishi Mitra Assistant (Marathi / Hindi / English):** Grounds responses in each farmer's parcel geometry, soil type, irrigation source, weather, and crop suitability via Gemini, OpenAI, or a local deterministic agronomic fallback, with Web Speech voice output and `/api/v1/assistant/translate`.
+- **Credential Cards & DPDP Compliance:** Printable A6 single and A4 batch PDF credential cards with Devanagari typography (`NotoSansDevanagari`), field-level PII encryption, first-login consent, JSON data export, and account deletion.
+- **PWA, Windows Launcher & Android Build Kit:** Offline-capable React PWA, compiled Windows launcher (`packaging/windows/`, `release/Kshetra-Desktop.exe`), and Capacitor/TWA Android setup (`mobile/`).
 
-1. **Zero-Demo Production Integrity**:
-   - Every screen, endpoint, and metric reflects real field telemetry or explicit `"No data"` (`"माहिती नाही"` / `"कोई जानकारी नहीं"`).
-   - Missing values never render as `0`, and every metric displays its upstream source and UTC timestamp.
-   - Enforced by [`scripts/check_no_demo.py`](scripts/check_no_demo.py).
+## Running Locally
 
-2. **Transactional 40-Farmer Cap, Satellite GIS & 7/12 Parcel Mapping**:
-   - Hard capacity of **40 active farmer accounts** enforced inside a database transaction (`BEGIN IMMEDIATE` on SQLite / `SELECT ... FOR UPDATE` on PostgreSQL).
-   - Interactive Leaflet Satellite / Street / Topo boundary mapper (`Esri World Imagery` + `OSM` + `OpenTopoMap`) with draggable vertices, 29-taluka quick jump, 1-acre starter square, inline metadata edit (`PATCH /api/v1/parcels/<id>`), GeoJSON export, and Officer land-mapping mode.
-   - Up to **4 parcels per farmer**, validated with RFC 7946 right-hand rule orientation, minimum 0.5m vertex spacing, district containment, dual-CRS geodesic (`WGS84`) vs projected (`UTM Zone 43N / EPSG:32643`) area cross-check (`< 0.5%` divergence), and `<= 2%` cross-parcel overlap guard.
-   - Printable **A6 single** and **A4 batch** PDF credential cards with Devanagari typography (`NotoSansDevanagari`), plus printable Field Cadastral Dossier (`Ctrl+P`).
+### Option 1: Single-command launcher
 
-3. **Precision Agronomy Suite & Real-Time Telemetry**:
-   - Integrates **Open-Meteo** (7-day forecast + 48h hourly wind/humidity/rain/solar + 30-day history + soil moisture), **ISRIC SoilGrids v2.0** (250m pH, SOC, clay/sand/silt, nitrogen, CEC), and **Agmarknet** (`data.gov.in`) behind an SSRF-safe allowlist, retry with backoff, circuit breaker, and database snapshot cache.
-   - Computes **FAO-56 Parcel Irrigation Water Budget** (Liters/day & Liters/week), **48-Hour Optimal Spray Safety Window**, **Magnus-Tetens Dew Point**, **VPD** (Vapor Pressure Deficit), **GDD** (Growing Degree Days), **RSHI** (Regional Soil-Hydration Index 0–100), and **0–100 crop suitability scores** across 5 transparent factors (`water_match`, `soil_match`, `season_temp_match`, `duration_efficiency`, `rotation_health`) with interactive Recharts hydro-thermal telemetry charts.
-   - Prioritizes **Integrated Pest Management (IPM)** with mandatory Krishi Vigyan Kendra (KVK) safety disclaimers.
+```bash
+python start.py
+```
 
-4. **Krishi Mitra AI Assistant (Marathi / Hindi / English + Natural Voice v2)**:
-   - Grounded in each farmer's real parcel geometry, soil type, irrigation source, live weather, and crop suitability scores.
-   - Pluggable provider adapter (`gemini`, `openai`, or deterministic grounded agronomic engine), plus `POST /api/v1/assistant/translate` for instant Marathi, Hindi, and English message translation, prompt-injection sanitization, per-farmer hourly message limits (`30/hr`), daily token budgets, thumbs up/down feedback, and 90-day retention.
-   - Upgraded **Web Speech Engine v2** with Neural/Online Indian voice ranking (`Aarohi`/`Swara`/`Madhur`/`Google हिन्दी`), cross-Devanagari fallback, sentence-chunked natural cadence, agronomic unit normalization, Auto-Speak AI replies, and speed/voice controls.
+`start.py` generates a local `.env` if absent, verifies Python and Node dependencies, and starts both backend and frontend servers.
 
-5. **India DPDP Act 2023 Compliance**:
-   - First-login Marathi/Hindi/English privacy consent flow, field-level PII encryption (`mobile_encrypted`, `survey_number_encrypted`), one-click **Export My Data (JSON)**, and self-service **Delete My Data**.
+### Option 2: Run backend and frontend separately
 
-6. **Installable PWA, Windows `.exe`, Android `.apk` Kit & Multi-Device Sharing**:
-   - Full Progressive Web App (`manifest.webmanifest`, `192/512` icons, Service Worker `sw.js`) installable on Android WebAPK, iOS, Windows, and macOS.
-   - Built-in **Install & Share Modal** with live Wi-Fi/LAN SVG QR code, downloadable compiled [`Kshetra-Desktop.exe`](release/Kshetra-Desktop.exe), `Kshetra-App.bat`, Capacitor/TWA [`mobile/`](mobile/BUILD_APK.md) `.apk` build kit, and [`share_app.bat`](share_app.bat) Waitress host mode.
-   - Detailed plain-language technical FAQ, flowchart, security, and AI grounding reference in [`docs/system-qa-guide.md`](docs/system-qa-guide.md).
-
----
-
-## Quick Start (Windows PowerShell)
-
-```powershell
-# 1. Backend setup & admin initialization
+```bash
+# Backend
 cd backend
 python -m pip install -r requirements.txt
-$env:FLASK_APP = "wsgi.py"
+export FLASK_APP=wsgi.py          # Windows PowerShell: $env:FLASK_APP = "wsgi.py"
 python -m flask doctor
 python -m flask create-admin --admin-id ADMIN --name "Kshetra Agricultural Officer"
 python wsgi.py
 
-# 2. Frontend dev server (in a second terminal)
+# Frontend (second terminal)
 cd frontend
 npm install
 npm run dev
 ```
 
-See [`RUN_LOCAL.md`](RUN_LOCAL.md), [`ARCHITECTURE.md`](ARCHITECTURE.md), [`DEPLOY.md`](DEPLOY.md), and [`SECURITY.md`](SECURITY.md) for complete documentation.
+## Testing
 
----
+```bash
+python -m pytest -v
+python scripts/check_no_demo.py
+```
 
-## Competition Result — Team Infinity (NASA Space Apps Challenge 2026)
+## Documentation
 
-| Criterion | Provisional Score | Notes |
-| :--- | :---: | :--- |
-| **Impact** | `13 / 20` | Real-world Maharashtra smallholder workflows (Marathi / Hindi / English) |
-| **Creativity** | `19 / 20` | Zero-demo field truthfulness, Krishi Mitra grounded AI + Voice v2, offline PWA |
-| **Validity** | **`20 / 20`** | Dual-CRS geodesy (`WGS84` + `UTM 43N`), FAO-56 math, 15/15 passing test suite |
-| **Relevance** | `9 / 20` | Agro-climate & soil telemetry integration (`Open-Meteo`, `ISRIC SoilGrids`, `MPKV`) |
-| **Presentation** | `12 / 20` | Live full-stack platform, A6 PDF cards & slide showcase |
-| **TOTAL (Rank #8)** | **`73 / 100`** | **Rank #8 out of 73 scored teams** (`83` teams listed on the provisional marking list) |
+- [ARCHITECTURE.md](ARCHITECTURE.md) — System layers, database schema, and core invariants
+- [DEPLOY.md](DEPLOY.md) — Environment setup, Docker Compose, Caddy/Nginx, and backups
+- [SECURITY.md](SECURITY.md) — Authentication, authorization, encryption, SSRF/XXE, and DPDP controls
+- [docs/openapi.json](docs/openapi.json) — OpenAPI specification
+- [mobile/BUILD_APK.md](mobile/BUILD_APK.md) — Android APK packaging steps
 
-Built by **Team Infinity** ([GitHub @haryana2x4](https://github.com/haryana2x4) • [LinkedIn](https://www.linkedin.com/in/aryan-kurmi-147a67431/)).
+## Competition Score Breakdown (Team Infinity — NASA Space Apps 2026)
 
----
+| Criterion | Score |
+| :--- | :---: |
+| Impact | `13 / 20` |
+| Creativity | `19 / 20` |
+| Validity | `20 / 20` |
+| Relevance | `9 / 20` |
+| Presentation | `12 / 20` |
+| **Total (Rank #8 / 73)** | **`73 / 100`** |
 
 ## License
 
-MIT License — see [`LICENSE`](LICENSE).
+MIT — see [LICENSE](LICENSE).

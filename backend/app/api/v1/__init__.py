@@ -958,7 +958,7 @@ def get_markets():
 
 
 # ============================================================================
-# KRISHI MITRA ASSISTANT (PHASE 4.2)
+# KRISHI MITRA ASSISTANT
 # ============================================================================
 
 
@@ -1076,7 +1076,7 @@ def assistant_translate():
 
 
 # ============================================================================
-# ANNOUNCEMENTS, FEEDBACK, NOTIFICATIONS & PDF CREDENTIAL CARDS (PHASE 5)
+# ANNOUNCEMENTS, FEEDBACK, NOTIFICATIONS & PDF CREDENTIAL CARDS
 # ============================================================================
 
 
@@ -1231,7 +1231,7 @@ def download_batch_credential_cards():
 
 
 # ============================================================================
-# ADMIN CONSOLE (PHASE 5.1: 40-FARMER CAP, VERIFY LAND, AUDIT LOG, CSV EXPORT)
+# ADMIN CONSOLE (40-FARMER CAP, LAND VERIFICATION, AUDIT LOG, CSV EXPORT)
 # ============================================================================
 
 

@@ -1,24 +1,22 @@
-# Kshetra (क्षेत्र) — System Architecture
+# Kshetra — System Architecture
 
-Kshetra (formerly TERRAWISE AI) is a production-grade agricultural decision support platform built for smallholder farmers and extension officers in **Ahilya Nagar** and **Nashik**, Maharashtra.
-
----
+Kshetra is an agricultural decision support platform built for smallholder farmers and agricultural extension officers in **Ahilya Nagar** and **Nashik**, Maharashtra.
 
 ## 1. Layered System Architecture
 
 ```mermaid
 flowchart TD
-    subgraph Client["Frontend PWA (React 19 + TypeScript + Recharts + Leaflet + Service Worker)"]
-        LoginUI["Login, Install/QR App Modal & Public /status"]
+    subgraph Client["Frontend PWA (React + TypeScript + Recharts + Leaflet + Service Worker)"]
+        LoginUI["Login, Install/QR Modal & Public /status"]
         FarmerUI["FarmerHome + PrecisionAnalyticsPanel (FAO-56 / 48h Spray / SoilGrids)"]
         MapUI["FarmMap (Esri Satellite / Street / Topo / WGS84 / KML)"]
-        ChatUI["AssistantChat (Krishi Mitra AI + Voice)"]
-        AdminUI["AdminPortal (N/20 Cap + Officer Map + 7/12 Verify + PDF/CSV)"]
+        ChatUI["AssistantChat (Krishi Mitra + Voice)"]
+        AdminUI["AdminPortal (40-Farmer Cap + Officer Map + 7/12 Verify + PDF/CSV)"]
     end
 
     subgraph API["Flask API Layer (backend/app/api/v1)"]
         AuthRoutes["/api/v1/auth/* (JWT + Refresh Rotation)"]
-        ParcelRoutes["/api/v1/parcels/* (IDOR Protected)"]
+        ParcelRoutes["/api/v1/parcels/* (Ownership Checked)"]
         AdviceRoutes["/api/v1/advice, /climate, /soil, /water, /markets"]
         BotRoutes["/api/v1/assistant/* (Rate Limited)"]
         AdminRoutes["/api/v1/admin/* & /reports/*"]
@@ -37,11 +35,11 @@ flowchart TD
         TeleRepo["TelemetryRepository & CommunityRepository"]
     end
 
-    subgraph Integrations["SSRF-Safe Integrations (backend/app/integrations)"]
+    subgraph Integrations["External Integrations (backend/app/integrations)"]
         OpenMeteo["Open-Meteo IFS/GFS"]
         SoilGrids["ISRIC SoilGrids v2.0"]
         Agmarknet["Agmarknet (data.gov.in)"]
-        LLMs["Gemini / OpenAI / Grounded Engine"]
+        LLMs["Gemini / OpenAI / Local Grounded Engine"]
     end
 
     Client --> API
@@ -50,9 +48,7 @@ flowchart TD
     Services --> Integrations
 ```
 
----
-
-## 2. Database Entity-Relationship Diagram
+## 2. Database Schema
 
 ```mermaid
 erDiagram
@@ -114,11 +110,8 @@ erDiagram
     }
 ```
 
----
+## 3. Core Invariants
 
-## 3. Core Architectural Invariants
-
-1. **Zero Demo in Production**: No demo routes, no seeded fake farmers, and no synthetic fallback numbers exist in production code. `scripts/check_no_demo.py` enforces this in CI/pre-commit.
-2. **Missing Is Not Zero (`G2`)**: `safe_value()` wraps every telemetry value so `None` renders `"No data"` (`"माहिती नाही"` / `"कोई जानकारी नहीं"`), while `0.0` renders `"0.0 mm"`. Every metric carries a `provenance` object with source name and UTC timestamp.
-3. **Atomic 40-Farmer Cap**: `FarmerRepository.create_farmer_atomic()` acquires an immediate write lock (`BEGIN IMMEDIATE` on SQLite / `SELECT ... FOR UPDATE` on PostgreSQL) before counting active farmers and inserting a new record.
-4. **Dual-CRS Geodesic Polygon Validation**: `GeoValidationService` validates RFC 7946 topology, minimum 0.5m vertex spacing, containment inside Ahilya Nagar or Nashik, and cross-checks WGS84 ellipsoid geodesic area against UTM Zone 43N (`EPSG:32643`) projected area (`< 0.5%` divergence).
+1. **No Synthetic Fallback Telemetry:** Missing telemetry values are wrapped via `safe_value()` so `None` renders as `"No data"` (`"माहिती नाही"` / `"कोई जानकारी नहीं"`) rather than `0`, and each metric carries source attribution and a UTC timestamp.
+2. **Atomic 40-Farmer Cap:** `FarmerRepository.create_farmer_atomic()` acquires a write lock (`BEGIN IMMEDIATE` on SQLite / `SELECT ... FOR UPDATE` on PostgreSQL) before counting active accounts and inserting a new farmer.
+3. **Dual-CRS Geodesic Polygon Validation:** `GeoValidationService` validates RFC 7946 winding order, minimum 0.5m vertex spacing, district containment inside Ahilya Nagar or Nashik, and cross-checks WGS84 ellipsoid geodesic area against UTM Zone 43N (`EPSG:32643`) projected area (`< 0.5%` divergence).

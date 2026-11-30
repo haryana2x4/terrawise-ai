@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Production Guard Script (Phase 2.5): scripts/check_no_demo.py
+Guard Script: scripts/check_no_demo.py
 Scans production code (backend/app, backend/wsgi.py, backend/worker.py, frontend/src, frontend/index.html)
 and fails with exit code 1 if any forbidden demo/sample/mock/placeholder tokens or hardcoded credentials exist.
 """
