@@ -66,6 +66,10 @@ python scripts/check_no_demo.py
 | **Total (Rank #8 / 73)** | **`73 / 100`** |
 
 
+### Team Infinity at NASA Space Apps Challenge 2026, Nagpur
+
+![Team Infinity at NASA Space Apps Challenge 2026, Nagpur](./docs/nasa_space_apps_2026_team_infinity.jpg)
+
 ### Official Certificate — Galactic Problem Solver
 
 ![NASA Space Apps Challenge 2026 — Galactic Problem Solver Certificate (Aryan Ramdinesh Kurmi)](./docs/nasa_galactic_problem_solver_2026.jpg)
