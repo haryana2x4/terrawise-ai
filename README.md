@@ -2,7 +2,7 @@
 
 Agricultural decision support platform built by **Team Infinity** for smallholder farmers and agricultural extension officers in **Ahilya Nagar** and **Nashik**, Maharashtra.
 
-> **NASA Space Apps Challenge 2026 (Team Infinity):** Provisional Rank **#8** out of **73 scored teams** (83 total) — `73 / 100` (`20 / 20` Validity, `19 / 20` Creativity).
+> **NASA Space Apps Challenge 2026 (Team Infinity — Galactic Problem Solver):** Provisional Rank **#8** out of **73 scored teams** (83 total) — `73 / 100` (`20 / 20` Validity, `19 / 20` Creativity) · Official **Galactic Problem Solver** Certificate (Nov 14–15, 2026).
 
 ## Key Features
 
@@ -64,6 +64,13 @@ python scripts/check_no_demo.py
 | Relevance | `9 / 20` |
 | Presentation | `12 / 20` |
 | **Total (Rank #8 / 73)** | **`73 / 100`** |
+
+
+### Official Certificate — Galactic Problem Solver
+
+![NASA Space Apps Challenge 2026 — Galactic Problem Solver Certificate (Aryan Ramdinesh Kurmi)](./docs/nasa_galactic_problem_solver_2026.jpg)
+
+*Presented to **Aryan Ramdinesh Kurmi** by the 2026 NASA Space Apps Challenge (signed by Marc Kuchner, Program Scientist, NASA Space Apps Challenge · November 14–15, 2026).*
 
 ## License
 
